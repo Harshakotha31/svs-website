@@ -1,194 +1,704 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sri Vijaya Lakshmi Silver Palace</title>
-<meta name="description" content="Sri Vijaya Lakshmi Silver Palace – live gold and silver rates, GST calculator, contact and location.">
+<meta name="description" content="Sri Vijaya Lakshmi Silver Palace – Hyderabad live gold and silver bullion rates, GST calculator, contact and location.">
 <link rel="icon" href="logo.jpeg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-  :root{--gold:#a8741a;--gold-d:#7d5410;--cream:#fffdf6;--card:#fff;--line:#ecdcb4;--ink:#3a2a0b;--muted:#8a7647}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Noto Sans Telugu",system-ui,sans-serif}
-  body.te{font-family:"Noto Sans Telugu",Inter,system-ui,sans-serif}
-  header{text-align:center;padding:12px 16px 8px}
-  header img{width:min(340px,80%);height:auto}
-  .lang{display:flex;width:max-content;margin:0 0 10px auto;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
-  .lang button{border:0;background:#fff;color:var(--gold-d);padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
-  .lang button.on{background:var(--gold);color:#fff}
-  .wrap{max-width:900px;margin:0 auto;padding:16px}
-  h2{font-family:"Cormorant Garamond","Noto Sans Telugu",serif;color:var(--gold-d);font-size:30px;margin:28px 0 12px;text-align:center}
-  .rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,14px)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(168,116,26,.08)}
-  .card .l{color:var(--muted);font-size:14px}
-  .card .v{font-family:"Cormorant Garamond",serif;font-size:clamp(19px,6vw,34px);font-weight:700;color:var(--gold);overflow-wrap:anywhere}
-  .card .u{font-size:12px;color:var(--muted)}
-  .note{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
-  .calc{max-width:480px;margin:0 auto}
-  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-  input{width:100%;font-size:22px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fffdf6;color:var(--ink)}
-  input:focus{outline:none;border-color:var(--gold)}
-  .row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:17px}
-  .row.total{border:0;font-weight:700;font-size:22px;color:var(--gold-d)}
-  .modes{display:flex;gap:8px;margin:14px 0}
-  .modes button{flex:1;padding:10px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer;color:var(--ink)}
-  .modes button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
-  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:stretch}
-  .contact .card{text-align:left}
-  .contact p{margin:6px 0 14px;line-height:1.55}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#fff}
-  .btn svg{width:20px;height:20px;fill:#fff}
-  .b-wa{background:#25D366}.b-ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888)}
-  .b-call{background:var(--gold)}.b-map{background:var(--gold-d)}
-  iframe{width:100%;height:100%;min-height:260px;border:0;border-radius:14px}
-  .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:10}
-  .fab svg{width:32px;height:32px;fill:#fff}
-  .row span:last-child{text-align:right}
-  html{-webkit-text-size-adjust:100%}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 16px 80px}
-@media (max-width:480px){
-  .wrap{padding:10px 12px}
-  h2{font-size:26px;margin:22px 0 10px}
-  .rates .card{padding:12px 4px}
-  .card .l{font-size:12px}.card .u{font-size:11px}
-  .calc.card,.contact .card:first-child{padding:16px}
-  .row{font-size:15px;padding:10px 0}.row.total{font-size:19px}
-  .btn{flex:1 1 calc(50% - 10px);justify-content:center;padding:11px 10px;font-size:14px}
-  .fab{width:52px;height:52px}.fab svg{width:28px;height:28px}
-  iframe{min-height:220px}
+:root {
+  --gold: #a8741a;
+  --gold-d: #7d5410;
+  --cream: #fffdf6;
+  --card: #ffffff;
+  --line: #ecdcb4;
+  --ink: #3a2a0b;
+  --muted: #8a7647;
 }
-@media (min-width:900px){
-  header img{width:380px}
-  .wrap{padding:24px}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, "Noto Sans Telugu", system-ui, sans-serif;
+}
+
+body.te {
+  font-family: "Noto Sans Telugu", Inter, system-ui, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 12px 16px 8px;
+}
+
+header img {
+  width: min(340px, 80%);
+  height: auto;
+}
+
+.lang {
+  display: flex;
+  width: max-content;
+  margin: 0 0 10px auto;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang button {
+  border: 0;
+  background: #fff;
+  color: var(--gold-d);
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lang button.on {
+  background: var(--gold);
+  color: #fff;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h2 {
+  font-family: "Cormorant Garamond", "Noto Sans Telugu", serif;
+  color: var(--gold-d);
+  font-size: 30px;
+  margin: 28px 0 12px;
+  text-align: center;
+}
+
+.bullion-widget {
+  max-width: 440px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffdf6;
+  box-shadow: 0 2px 10px rgba(168, 116, 26, .08);
+}
+
+.bullion-widget iframe {
+  width: 100%;
+  height: 484px;
+  border: 0;
+  display: block;
+}
+
+.bullion-credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-top: 1px solid var(--line);
+  font: 11px/1.2 system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.bullion-credit span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bullion-credit a {
+  flex: none;
+  font-weight: 700;
+  color: var(--gold-d);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(168, 116, 26, .08);
+}
+
+.calc {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  font-size: 22px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf6;
+  color: var(--ink);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 17px;
+}
+
+.row span:last-child {
+  text-align: right;
+}
+
+.row.total {
+  border: 0;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--gold-d);
+}
+
+.modes {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.modes button {
+  flex: 1;
+  padding: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.modes button.on {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.contact .card {
+  text-align: left;
+}
+
+.contact p {
+  margin: 6px 0 14px;
+  line-height: 1.55;
+}
+
+.contact .map-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.contact iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  border: 0;
+  border-radius: 14px;
+}
+
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+}
+
+.btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.b-wa {
+  background: #25D366;
+}
+
+.b-ig {
+  background: linear-gradient(45deg, #f09433, #dc2743 55%, #bc1888);
+}
+
+.b-call {
+  background: var(--gold);
+}
+
+.b-map {
+  background: var(--gold-d);
+}
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  z-index: 10;
+}
+
+.fab svg {
+  width: 32px;
+  height: 32px;
+  fill: #fff;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 30px 16px 80px;
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    padding: 10px 12px;
+  }
+
+  h2 {
+    font-size: 26px;
+    margin: 22px 0 10px;
+  }
+
+  .calc.card,
+  .contact .card:first-child {
+    padding: 16px;
+  }
+
+  .row {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+
+  .row.total {
+    font-size: 19px;
+  }
+
+  .btn {
+    flex: 1 1 calc(50% - 10px);
+    justify-content: center;
+    padding: 11px 10px;
+    font-size: 14px;
+  }
+
+  .fab {
+    width: 52px;
+    height: 52px;
+  }
+
+  .fab svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bullion-widget iframe {
+    height: 484px;
+  }
+
+  .contact iframe {
+    min-height: 220px;
+  }
+}
+
+@media (min-width: 900px) {
+  header img {
+    width: 380px;
+  }
+
+  .wrap {
+    padding: 24px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="lang"><button id="bEn" class="on" type="button">English</button><button id="bTe" type="button">తెలుగు</button></div>
+  <div class="lang">
+    <button id="bEn" class="on" type="button">English</button>
+    <button id="bTe" type="button">తెలుగు</button>
+  </div>
+
   <img src="logo.jpeg" alt="Sri Vijaya Lakshmi Silver Palace">
 </header>
 
 <div class="wrap">
-  <h2 data-i="rates">Today's Live Rates</h2>
- <div style="max-width:440px;margin:0 auto;border:1px solid rgba(232,213,163,.32);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#0b0906,#000 60%)">
-<iframe src="https://allindiabullion.com/widget/telangana/hyderabad?show=24k%2C22k%2C18k%2Cgr999g%2Cgr995g%2Csl999%2Csr999g&amp;name=Sri+Vijaya+Lakshmi+Silver+Palace&amp;d=1&amp;j=1" title="Today's gold and silver rates in Hyderabad" width="100%" height="484" style="border:0;display:block;width:100%" loading="lazy"></iframe>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;height:36px;padding:0 14px;border-top:1px solid rgba(232,213,163,.14);font:11px/1.2 system-ui,sans-serif;color:#a59d91"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Making extra</span><a href="https://allindiabullion.com/gold-rate/telangana/hyderabad" target="_blank" rel="noopener" style="flex:none;font-weight:700;color:#f3dc9a;text-decoration:none;white-space:nowrap">All India Bullion &#8599;</a></div>
-</div>
-  <div class="note" id="upd">…</div>
 
+  <!-- HYDERABAD LIVE BULLION RATES -->
+  <h2 data-i="rates">Today's Live Bullion Rates</h2>
+
+  <div class="bullion-widget">
+    <iframe
+      src="https://allindiabullion.com/widget/telangana/hyderabad?show=24k%2C22k%2C18k%2Cgr999g%2Cgr995g%2Csl999%2Csr999g&amp;name=Sri+Vijaya+Lakshmi+Silver+Palace&amp;d=1&amp;j=1"
+      title="Today's gold and silver bullion rates in Hyderabad"
+      width="100%"
+      height="484"
+      loading="lazy">
+    </iframe>
+
+    <div class="bullion-credit">
+      <span>Live bullion market rates</span>
+      <a
+        href="https://allindiabullion.com/gold-rate/telangana/hyderabad"
+        target="_blank"
+        rel="noopener">
+        All India Bullion &#8599;
+      </a>
+    </div>
+  </div>
+
+  <!-- GST CALCULATOR -->
   <h2 data-i="calc">GST Calculator (3%)</h2>
+
   <div class="card calc" style="text-align:left">
     <div class="modes">
       <button id="mAdd" class="on" type="button" data-i="add">Add GST</button>
       <button id="mRem" type="button" data-i="rem">Remove GST</button>
     </div>
+
     <label for="amt" data-i="amt">Total amount (₹)</label>
     <input id="amt" type="number" inputmode="decimal" min="0" placeholder="0">
-    <div class="row"><span id="l1"></span><span id="r1">₹0.00</span></div>
-    <div class="row"><span data-i="gst">GST @ 3%</span><span id="r2">₹0.00</span></div>
-    <div class="row"><span>CGST 1.5% + SGST 1.5%</span><span id="r3">₹0.00 + ₹0.00</span></div>
-    <div class="row total"><span id="l4"></span><span id="r4">₹0.00</span></div>
+
+    <div class="row">
+      <span id="l1"></span>
+      <span id="r1">₹0.00</span>
+    </div>
+
+    <div class="row">
+      <span data-i="gst">GST @ 3%</span>
+      <span id="r2">₹0.00</span>
+    </div>
+
+    <div class="row">
+      <span>CGST 1.5% + SGST 1.5%</span>
+      <span id="r3">₹0.00 + ₹0.00</span>
+    </div>
+
+    <div class="row total">
+      <span id="l4"></span>
+      <span id="r4">₹0.00</span>
+    </div>
   </div>
 
+  <!-- CONTACT AND LOCATION -->
   <h2 data-i="contact">Contact &amp; Location</h2>
+
   <div class="contact">
+
     <div class="card">
       <div class="l" data-i="addr">Address</div>
       <p id="addr"></p>
+
       <div class="l" data-i="phone">Phone</div>
       <p id="phoneTxt"></p>
+
       <div class="btns">
-        <a class="btn b-call" id="call" href="#"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg><span data-i="callb">Call us</span></a>
-        <a class="btn b-wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.25.7-1.4 1.3-1.9 1.35-.5.05-1.1.2-3.6-.8-3-1.2-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3s.75-2.1 1-2.4c.25-.3.55-.35.75-.35h.55c.2 0 .4 0 .6.45.2.5.75 1.8.8 1.95.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.15-.3.35-.45.5-.15.15-.3.3-.15.6.15.3.7 1.15 1.5 1.85 1 .9 1.9 1.2 2.2 1.3.3.15.45.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.25.65-.15.25.1 1.65.8 1.95.95.3.15.5.2.55.3.1.1.1.6-.1 1.2z"/></svg><span data-i="wab">WhatsApp</span></a>
-        <a class="btn b-ig" id="ig" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/></svg><span data-i="igb">Instagram</span></a>
-        <a class="btn b-map" id="dir" href="#" target="_blank" rel="noopener"><span data-i="dirb">Get directions</span></a>
+
+        <a class="btn b-call" id="call" href="#">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/>
+          </svg>
+          <span data-i="callb">Call us</span>
+        </a>
+
+        <a class="btn b-wa" id="wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.25.7-1.4 1.3-1.9 1.35-.5.05-1.1.2-3.6-.8-3-1.2-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3s.75-2.1 1-2.4c.25-.3.55-.35.75-.35h.55c.2 0 .4 0 .6.45.2.5.75 1.8.8 1.95.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.15-.3.35-.45.5-.15.15-.3.3-.15.6.15.3.7 1.15 1.5 1.85 1 .9 1.9 1.2 2.2 1.3.3.15.45.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.25.65-.15.25.1 1.65.8 1.95.95.3.15.5.2.55.3.1.1.1.6-.1 1.2z"/>
+          </svg>
+          <span data-i="wab">WhatsApp</span>
+        </a>
+
+        <a class="btn b-ig" id="ig" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zM17.3 6a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17.3 6z"/>
+          </svg>
+          <span data-i="igb">Instagram</span>
+        </a>
+
+        <a class="btn b-map" id="dir" href="#" target="_blank" rel="noopener">
+          <span data-i="dirb">Get directions</span>
+        </a>
+
       </div>
     </div>
-    <div class="card" style="padding:0;overflow:hidden"><iframe id="map" loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+
+    <div class="card map-card">
+      <iframe
+        id="map"
+        loading="lazy"
+        title="Shop location map"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
   </div>
 </div>
 
-<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.25.7-1.4 1.3-1.9 1.35-.5.05-1.1.2-3.6-.8-3-1.2-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3s.75-2.1 1-2.4c.25-.3.55-.35.75-.35h.55c.2 0 .4 0 .6.45.2.5.75 1.8.8 1.95.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.15-.3.35-.45.5-.15.15-.3.3-.15.6.15.3.7 1.15 1.5 1.85 1 .9 1.9 1.2 2.2 1.3.3.15.45.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.25.65-.15.25.1 1.65.8 1.95.95.3.15.5.2.55.3.1.1.1.6-.1 1.2z"/></svg></a>
+<!-- FLOATING WHATSAPP BUTTON -->
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24">
+    <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.1c-.25.7-1.4 1.3-1.9 1.35-.5.05-1.1.2-3.6-.8-3-1.2-4.9-4.3-5.05-4.5-.15-.2-1.2-1.6-1.2-3s.75-2.1 1-2.4c.25-.3.55-.35.75-.35h.55c.2 0 .4 0 .6.45.2.5.75 1.8.8 1.95.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.15-.3.35-.45.5-.15.15-.3.3-.15.6.15.3.7 1.15 1.5 1.85 1 .9 1.9 1.2 2.2 1.3.3.15.45.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.25.65-.15.25.1 1.65.8 1.95.95.3.15.5.2.55.3.1.1.1.6-.1 1.2z"/>
+  </svg>
+</a>
 
 <footer id="foot"></footer>
 
 <script>
-/* ============ EDIT THESE DETAILS ============ */
+/* ============ SHOP DETAILS ============ */
+
 const SHOP = {
-  phone: "916302488411",          // country code + number, no + or spaces
-  phoneDisplay: "+91 63024 88411",
-  address: { en: "Sri Vijaya Lakshmi Silver Palace, Kakumanu Bazar, Narasaraopet – 522601, Andhra Pradesh", te: "శ్రీ విజయ లక్ష్మి సిల్వర్ ప్యాలెస్, కాకుమాను బజార్, నరసరావుపేట – 522601, ఆంధ్రప్రదేశ్" },
+  phone: "919949274667",
+  phoneDisplay: "+91 99492 74667",
+
+  address: {
+    en: "Sri Vijaya Lakshmi Silver Palace, Kakumanu Bazar, Narasaraopet – 522601, Andhra Pradesh",
+    te: "శ్రీ విజయ లక్ష్మి సిల్వర్ ప్యాలెస్, కాకుమాను బజార్, నరసరావుపేట – 522601, ఆంధ్రప్రదేశ్"
+  },
+
   mapQuery: "Sri Vijaya Lakshmi Silver Palace, Kakumanu Bazar, Narasaraopet, 522601",
-  mapsLink: "https://maps.app.goo.gl/yp5gFfFWLtu2fhFh9?g_st=ic",
+
+  mapsLink: "https://maps.app.goo.gl/3gM4psvb7SUyy9yFA",
+
   instagram: "https://www.instagram.com/sri_vijayalakshmi_silver"
 };
-/* ============================================ */
+
+/* ======================================= */
 
 const T = {
-  en:{rates:"Today's Live Rates",g24l:"Gold 24K",g22l:"Gold 22K",sl:"Silver",pg:"per gram",calc:"GST Calculator (3%)",add:"Add GST",rem:"Remove GST",amt:"Total amount (₹)",gst:"GST @ 3%",
-      amount:"Amount",totalAdd:"Total with GST",before:"Amount before GST",totalRem:"Total (GST included)",contact:"Contact & Location",addr:"Address",phone:"Phone",
-      callb:"Call us",wab:"WhatsApp",igb:"Instagram",dirb:"Get directions",updated:"Updated ",fail:"Live rates unavailable right now. Please try again shortly.",
-      wamsg:"Hello, I would like to know more about your jewellery.",foot:"© Sri Vijaya Lakshmi Silver Palace · Rates are indicative; final price may vary in store."},
-  te:{rates:"నేటి లైవ్ ధరలు",g24l:"బంగారం 24K",g22l:"బంగారం 22K",sl:"వెండి",pg:"గ్రాముకు",calc:"జీఎస్టీ కాలిక్యులేటర్ (3%)",add:"జీఎస్టీ కలపండి",rem:"జీఎస్టీ తీసివేయండి",amt:"మొత్తం సొమ్ము (₹)",gst:"జీఎస్టీ @ 3%",
-      amount:"మొత్తం",totalAdd:"జీఎస్టీతో కలిపి మొత్తం",before:"జీఎస్టీ ముందు మొత్తం",totalRem:"మొత్తం (జీఎస్టీ సహా)",contact:"సంప్రదించండి & చిరునామా",addr:"చిరునామా",phone:"ఫోన్",
-      callb:"కాల్ చేయండి",wab:"వాట్సాప్",igb:"ఇన్‌స్టాగ్రామ్",dirb:"దారి చూపించు",updated:"నవీకరించబడింది ",fail:"ప్రస్తుతం లైవ్ ధరలు అందుబాటులో లేవు. దయచేసి కాసేపట్లో మళ్లీ ప్రయత్నించండి.",
-      wamsg:"నమస్కారం, మీ ఆభరణాల గురించి తెలుసుకోవాలనుకుంటున్నాను.",foot:"© శ్రీ విజయ లక్ష్మి సిల్వర్ ప్యాలెస్ · ధరలు సూచనార్థకం; తుది ధర షాపులో మారవచ్చు."}
+  en: {
+    rates: "Today's Live Bullion Rates",
+    calc: "GST Calculator (3%)",
+    add: "Add GST",
+    rem: "Remove GST",
+    amt: "Total amount (₹)",
+    gst: "GST @ 3%",
+    amount: "Amount",
+    totalAdd: "Total with GST",
+    before: "Amount before GST",
+    totalRem: "Total (GST included)",
+    contact: "Contact & Location",
+    addr: "Address",
+    phone: "Phone",
+    callb: "Call us",
+    wab: "WhatsApp",
+    igb: "Instagram",
+    dirb: "Get directions",
+    wamsg: "Hello, I would like to know more about your jewellery.",
+    foot: "© Sri Vijaya Lakshmi Silver Palace · Bullion rates are indicative; final price may vary in store."
+  },
+
+  te: {
+    rates: "నేటి లైవ్ బులియన్ ధరలు",
+    calc: "జీఎస్టీ కాలిక్యులేటర్ (3%)",
+    add: "జీఎస్టీ కలపండి",
+    rem: "జీఎస్టీ తీసివేయండి",
+    amt: "మొత్తం సొమ్ము (₹)",
+    gst: "జీఎస్టీ @ 3%",
+    amount: "మొత్తం",
+    totalAdd: "జీఎస్టీతో కలిపి మొత్తం",
+    before: "జీఎస్టీ ముందు మొత్తం",
+    totalRem: "మొత్తం (జీఎస్టీ సహా)",
+    contact: "సంప్రదించండి & చిరునామా",
+    addr: "చిరునామా",
+    phone: "ఫోన్",
+    callb: "కాల్ చేయండి",
+    wab: "వాట్సాప్",
+    igb: "ఇన్‌స్టాగ్రామ్",
+    dirb: "దారి చూపించు",
+    wamsg: "నమస్కారం, మీ ఆభరణాల గురించి తెలుసుకోవాలనుకుంటున్నాను.",
+    foot: "© శ్రీ విజయ లక్ష్మి సిల్వర్ ప్యాలెస్ · బులియన్ ధరలు సూచనార్థకం; తుది ధర షాపులో మారవచ్చు."
+  }
 };
-let lang = "en", mode = "add", lastUpd = null, failed = false;
-try { lang = localStorage.getItem("lang") || "en"; } catch {}
+
+let lang = "en";
+let mode = "add";
+
+try {
+  lang = localStorage.getItem("lang") || "en";
+  if (!T[lang]) lang = "en";
+} catch (e) {
+  lang = "en";
+}
 
 const $ = id => document.getElementById(id);
-const fmt = n => "₹" + Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-const rate = n => "₹" + Math.round(n).toLocaleString("en-IN");
 
-function calc(){
-  const t = T[lang], a = parseFloat($("amt").value) || 0;
+const fmt = n =>
+  "₹" + Number(n).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+function calc() {
+  const t = T[lang];
+  const a = parseFloat($("amt").value) || 0;
+
   let base, gst, total;
-  if(mode==="add"){ base=a; gst=a*0.03; total=a+gst; $("l1").textContent=t.amount; $("l4").textContent=t.totalAdd; }
-  else { base=a/1.03; gst=a-base; total=a; $("l1").textContent=t.before; $("l4").textContent=t.totalRem; }
-  $("r1").textContent=fmt(base); $("r2").textContent=fmt(gst);
-  $("r3").textContent=fmt(gst/2)+" + "+fmt(gst/2); $("r4").textContent=fmt(total);
+
+  if (mode === "add") {
+    base = a;
+    gst = a * 0.03;
+    total = a + gst;
+
+    $("l1").textContent = t.amount;
+    $("l4").textContent = t.totalAdd;
+  } else {
+    base = a / 1.03;
+    gst = a - base;
+    total = a;
+
+    $("l1").textContent = t.before;
+    $("l4").textContent = t.totalRem;
+  }
+
+  $("r1").textContent = fmt(base);
+  $("r2").textContent = fmt(gst);
+  $("r3").textContent = fmt(gst / 2) + " + " + fmt(gst / 2);
+  $("r4").textContent = fmt(total);
 }
-function setUpdText(){
+
+function applyLang() {
   const t = T[lang];
-  $("upd").textContent = failed ? t.fail : lastUpd ? t.updated + lastUpd.toLocaleTimeString("en-IN") : "…";
+
+  document.documentElement.lang = lang;
+  document.body.classList.toggle("te", lang === "te");
+
+  document.querySelectorAll("[data-i]").forEach(e => {
+    e.textContent = t[e.dataset.i];
+  });
+
+  $("bEn").classList.toggle("on", lang === "en");
+  $("bTe").classList.toggle("on", lang === "te");
+
+  $("addr").textContent = SHOP.address[lang];
+  $("foot").textContent = t.foot;
+
+  const wa =
+    "https://wa.me/" +
+    SHOP.phone +
+    "?text=" +
+    encodeURIComponent(t.wamsg);
+
+  $("wa").href = wa;
+  $("fab").href = wa;
+
+  calc();
 }
-function applyLang(){
-  const t = T[lang];
-  document.documentElement.lang = lang; document.body.classList.toggle("te", lang==="te");
-  document.querySelectorAll("[data-i]").forEach(e => e.textContent = t[e.dataset.i]);
-  $("bEn").classList.toggle("on", lang==="en"); $("bTe").classList.toggle("on", lang==="te");
-  $("addr").textContent = SHOP.address[lang]; $("foot").textContent = t.foot;
-  const wa = "https://wa.me/" + SHOP.phone + "?text=" + encodeURIComponent(t.wamsg);
-  $("wa").href = wa; $("fab").href = wa;
-  calc(); setUpdText();
-}
-$("bEn").onclick = () => { lang="en"; try{localStorage.setItem("lang",lang)}catch{}; applyLang(); };
-$("bTe").onclick = () => { lang="te"; try{localStorage.setItem("lang",lang)}catch{}; applyLang(); };
+
+/* LANGUAGE SWITCH */
+
+$("bEn").onclick = () => {
+  lang = "en";
+
+  try {
+    localStorage.setItem("lang", lang);
+  } catch (e) {}
+
+  applyLang();
+};
+
+$("bTe").onclick = () => {
+  lang = "te";
+
+  try {
+    localStorage.setItem("lang", lang);
+  } catch (e) {}
+
+  applyLang();
+};
+
+/* CONTACT LINKS */
 
 $("phoneTxt").textContent = SHOP.phoneDisplay;
 $("call").href = "tel:+" + SHOP.phone;
 $("ig").href = SHOP.instagram;
 $("dir").href = SHOP.mapsLink;
-$("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(SHOP.mapQuery) + "&output=embed";
+
+/* GOOGLE MAP */
+
+$("map").src =
+  "https://www.google.com/maps?q=" +
+  encodeURIComponent(SHOP.mapQuery) +
+  "&output=embed";
+
+/* GST CALCULATOR */
 
 $("amt").addEventListener("input", calc);
-$("mAdd").onclick = () => { mode="add"; $("mAdd").classList.add("on"); $("mRem").classList.remove("on"); calc(); };
-$("mRem").onclick = () => { mode="rem"; $("mRem").classList.add("on"); $("mAdd").classList.remove("on"); calc(); };
 
-async function loadRates(){
-  try{
-    const r = await fetch("/api/rates"); if(!r.ok) throw new Error();
-    const d = await r.json();
-    $("g24").textContent = rate(d.gold24); $("g22").textContent = rate(d.gold22); $("s").textContent = rate(d.silver);
-    lastUpd = new Date(d.updated); failed = false;
-  }catch{ failed = true; }
-  setUpdText();
-}
-applyLang(); loadRates(); setInterval(loadRates, 60000);
+$("mAdd").onclick = () => {
+  mode = "add";
+  $("mAdd").classList.add("on");
+  $("mRem").classList.remove("on");
+  calc();
+};
+
+$("mRem").onclick = () => {
+  mode = "rem";
+  $("mRem").classList.add("on");
+  $("mAdd").classList.remove("on");
+  calc();
+};
+
+/* INITIALIZE WEBSITE */
+
+applyLang();
 </script>
+
 </body>
 </html>
